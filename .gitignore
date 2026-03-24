@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 설정 (API 키 포함)
+config.yaml
+
+# 런타임 데이터
+data/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 환경
+.env
+.venv/
+venv/
+
+# Claude
+.claude/

@@ -1,0 +1,59 @@
+# ============================================
+# AI 비서 설정 파일
+# config.yaml로 복사한 뒤 값을 채워주세요.
+# ============================================
+
+# 스케줄 설정
+schedule:
+  time: "07:30"
+  days: [mon, tue, wed, thu, fri]
+
+# 디스코드 알림 설정
+discord:
+  webhook_url: "여기에_디스코드_웹훅_URL을_입력하세요"
+  username: "AI 뉴스비서"
+  avatar_url: ""
+
+# 수집할 사이트 목록
+sites:
+  - name: "네이버 뉴스 - IT/과학"
+    url: "https://news.naver.com/section/105"
+    type: css                          # css 또는 rss
+    selector: "li.sa_item"
+    title_selector: "a.sa_text_title strong"
+    link_selector: "a.sa_text_title"
+    max_items: 10
+    keywords: []                       # 빈 리스트 = 전체 수집
+
+  - name: "Hacker News"
+    url: "https://news.ycombinator.com/"
+    type: css
+    selector: "tr.athing"
+    title_selector: "span.titleline a"
+    link_selector: "span.titleline a"
+    max_items: 10
+    keywords: []
+
+# AI 요약 설정 (Groq API - 무료)
+summarizer:
+  enabled: false
+  api_key: "여기에-Groq-API-키를-입력하세요"
+  model: "llama-3.3-70b-versatile"
+  max_tokens: 200
+  delay_between_calls: 0.5
+
+# 중복 제거 설정
+dedup:
+  enabled: true
+  history_file: "data/sent_articles.json"
+  max_days: 30
+
+# 주간 리포트 설정
+weekly_report:
+  enabled: true
+  day: "fri"                 # 리포트 생성 요일
+
+# 로그 설정
+logging:
+  level: "INFO"
+  file: "data/assistant.log"
